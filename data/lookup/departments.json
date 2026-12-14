@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "synthetic": true,
+  "note": "Hand-made by this project from the text of the stored GOV.UK pages. It is not an official directory.",
+  "categories": {
+    "passport_advice_and_complaints": "advice about a British passport issued in the UK, or a complaint about a passport application",
+    "certificate_copies": "a copy of a birth, adoption, death, marriage or civil partnership certificate",
+    "birth_or_death_registered_abroad": "a copy of the record of a birth or death that was registered abroad",
+    "paper_form_or_application_check": "having a passport application checked before it is sent, on paper or at a Post Office",
+    "visas_and_immigration": "questions about visas or immigration",
+    "urgent_passport": "getting a passport urgently",
+    "application_progress": "the progress of a passport application that has been sent",
+    "lost_or_stolen_passport": "a passport that has been lost or stolen"
+  },
+  "rows": [
+    {
+      "category": "passport_advice_and_complaints",
+      "office": "HM Passport Office, through the Passport Adviceline",
+      "how": "HM Passport Office gives advice by web chat, by its online enquiry form, by phone or by post, and takes complaints by the enquiry form or by post.",
+      "source_id": "p13",
+      "address": "https://www.gov.uk/passport-advice-line"
+    },
+    {
+      "category": "certificate_copies",
+      "office": "General Register Office, for England and Wales",
+      "how": "A copy is ordered on the General Register Office website after registering there, and it can be sent to HM Passport Office for a passport application.",
+      "source_id": "p12",
+      "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+    },
+    {
+      "category": "certificate_copies",
+      "office": "The local register office where the birth, death or marriage was registered",
+      "how": "A certificate can also be ordered from the local register office where the event was registered.",
+      "source_id": "p12",
+      "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+    },
+    {
+      "category": "certificate_copies",
+      "office": "The separate process for certificates in Scotland",
+      "how": "Scotland has a different process for getting certificates, which the page links to.",
+      "source_id": "p12",
+      "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+    },
+    {
+      "category": "certificate_copies",
+      "office": "The separate process for certificates in Northern Ireland",
+      "how": "Northern Ireland has a different process for getting certificates, which the page links to.",
+      "source_id": "p12",
+      "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+    },
+    {
+      "category": "birth_or_death_registered_abroad",
+      "office": "Overseas Registration Unit of the Foreign, Commonwealth and Development Office",
+      "how": "The General Register Office cannot issue a copy until the November of the following year, so a copy needed sooner is asked for from the unit.",
+      "source_id": "p12",
+      "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+    },
+    {
+      "category": "paper_form_or_application_check",
+      "office": "Post Office, Passport Check and Send",
+      "how": "A Post Office that offers the service checks a passport application before it is sent: a paper form, or an online application that the staff help to fill in and take the photo for.",
+      "source_id": "p14",
+      "address": "https://www.gov.uk/how-the-post-office-check-and-send-service-works"
+    },
+    {
+      "category": "visas_and_immigration",
+      "office": "UK Visas and Immigration",
+      "how": "Questions about visas or immigration go to UK Visas and Immigration, not to HM Passport Office.",
+      "source_id": "p13",
+      "address": "https://www.gov.uk/passport-advice-line"
+    },
+    {
+      "category": "urgent_passport",
+      "office": "A passport office appointment with the 1 week Fast Track service",
+      "how": "The service is applied for, paid and booked online, and the new passport is delivered 1 week after the appointment.",
+      "source_id": "p11",
+      "address": "https://www.gov.uk/get-a-passport-urgently"
+    },
+    {
+      "category": "urgent_passport",
+      "office": "A passport office appointment with the 1 day Premium service",
+      "how": "The service is applied for, paid and booked online, renews an adult passport only, and the new passport is collected from the passport office 4 hours after the appointment.",
+      "source_id": "p11",
+      "address": "https://www.gov.uk/get-a-passport-urgently"
+    },
+    {
+      "category": "application_progress",
+      "office": "The online tracking service",
+      "how": "An application made online with a digital photo, or at a Post Office with the Digital Check and Send service, is tracked online.",
+      "source_id": "p15",
+      "address": "https://www.gov.uk/track-passport-application"
+    },
+    {
+      "category": "application_progress",
+      "office": "The Passport Adviceline, for paper applications",
+      "how": "An application made by filling in a paper form, or at a Post Office using Check and Send with a paper form, is tracked by calling the Passport Adviceline.",
+      "source_id": "p15",
+      "address": "https://www.gov.uk/track-passport-application"
+    },
+    {
+      "category": "lost_or_stolen_passport",
+      "office": "HM Passport Office's service to cancel a lost or stolen passport",
+      "how": "A lost or stolen passport must be cancelled as soon as possible with the service on the page, also for someone who cannot do it themselves.",
+      "source_id": "p16",
+      "address": "https://www.gov.uk/report-a-lost-or-stolen-passport"
+    }
+  ]
+}

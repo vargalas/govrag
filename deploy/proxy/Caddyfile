@@ -1,0 +1,64 @@
+# GovRAG package: the sign-in proxy (D6.1-21 to D6.1-23). One site, one certificate, one login.
+# The certificate comes from the job proxy-cert; the login's hash and the session token come in
+# through the environment, decoded by the start line in compose.front.yaml. Nothing secret is
+# written in this file, and nothing here makes an outbound call.
+{
+	# No admin interface, no certificate from anyone, no account look-ups.
+	admin off
+	auto_https off
+	# A browser sends no server name when the address is an IP address (127.0.0.1, for one): the one
+	# certificate, which holds every name, is served by default.
+	default_sni localhost
+}
+
+:8443 {
+	tls /certs/cert.pem /certs/key.pem
+
+	# The access log goes to the container's output. Caddy redacts the Authorization and
+	# Cookie headers in it by default.
+	log {
+		output stdout
+	}
+
+	# True when the browser did not send the session cookie that a login earned.
+	@no_session {
+		not header Cookie *govrag_session={$PACKAGE_SESSION_TOKEN}*
+	}
+	@grafana path /grafana /grafana/*
+
+	# Inside route the written order holds, so the login is asked for before anything answers,
+	# not even a redirect. A request passes with the right login or the right cookie; the cookie
+	# is set only after the login, since a refused request never reaches the header line.
+	route {
+		basic_auth @no_session {
+			reviewer {$PACKAGE_REVIEWER_HASH}
+		}
+		header @no_session Set-Cookie "govrag_session={$PACKAGE_SESSION_TOKEN}; Path=/; Secure; HttpOnly; SameSite=Strict"
+
+		# Grafana, with the prefix removed (D6.1-25). The Host header passes unchanged.
+		handle @grafana {
+			uri strip_prefix /grafana
+			reverse_proxy lgtm:3000 {
+				header_up -Authorization
+				header_up Cookie `govrag_session=[^;]*(;\s*)?` ""
+			}
+		}
+
+		# Everything else is the page, WebSocket included (D6.1-26).
+		handle {
+			reverse_proxy ui:8501 {
+				header_up -Authorization
+				header_up Cookie `govrag_session=[^;]*(;\s*)?` ""
+			}
+		}
+	}
+
+	# A stack without the page answers the page route with one plain line, after the login.
+	handle_errors {
+		@page_down {
+			expression {err.status_code} == 502
+			not path /grafana /grafana/*
+		}
+		respond @page_down "The page is not part of this stack. Start it with: scripts/package.sh up" 502
+	}
+}

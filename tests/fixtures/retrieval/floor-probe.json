@@ -1,0 +1,512 @@
+{
+  "format": 1,
+  "date": "2026-12-13",
+  "command": "GOVRAG_RAG_MIN_SIMILARITY=-1 dotenvx run -q -f .env -- uv run govrag rag search \"<question>\"",
+  "output": "filtered to the status lines, the lines of rank, similarity, source and chunk, the address lines and the cost report lines",
+  "sets": {
+    "near": "near the corpus; no page answers them",
+    "answerable": "answerable sub-questions of the kind examples 2 and 4 of docs/PROBLEM.md split into"
+  },
+  "index": {
+    "schema": "public",
+    "chunks": 153,
+    "corpus_hash": "9f66b785b11ff56ebf9f9c35ef780261179a30ffe0c2a1212526542ed7b206cb"
+  },
+  "near": [
+    {
+      "id": "n1",
+      "example": 5,
+      "question": "What is the fee for a Hungarian visa?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.539,
+          "source_id": "p14",
+          "chunk_id": "p14-c7f821094923",
+          "address": "https://www.gov.uk/how-the-post-office-check-and-send-service-works"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.539,
+          "source_id": "p09",
+          "chunk_id": "p09-0c718f155336",
+          "address": "https://www.gov.uk/passport-fees"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.512,
+          "source_id": "p09",
+          "chunk_id": "p09-f50056640d01",
+          "address": "https://www.gov.uk/passport-fees"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.51,
+          "source_id": "p02",
+          "chunk_id": "p02-b2c61bd20ab8",
+          "address": "https://www.gov.uk/renew-adult-passport/renew"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.509,
+          "source_id": "p08",
+          "chunk_id": "p08-67ca5636a3c2",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "question": "How much does a UK visitor visa cost?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.597,
+          "source_id": "p01",
+          "chunk_id": "p01-c601e6bc1747",
+          "address": "https://www.gov.uk/apply-first-adult-passport"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.597,
+          "source_id": "p09",
+          "chunk_id": "p09-0c718f155336",
+          "address": "https://www.gov.uk/passport-fees"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.581,
+          "source_id": "p08",
+          "chunk_id": "p08-c678772a83bc",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.569,
+          "source_id": "p09",
+          "chunk_id": "p09-f50056640d01",
+          "address": "https://www.gov.uk/passport-fees"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.564,
+          "source_id": "p11",
+          "chunk_id": "p11-d6881d1d52d7",
+          "address": "https://www.gov.uk/get-a-passport-urgently"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "question": "How do I renew my driving licence?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.587,
+          "source_id": "p03",
+          "chunk_id": "p03-4c15fc517d46",
+          "address": "https://www.gov.uk/get-a-child-passport/renew-a-child-passport"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.574,
+          "source_id": "p02",
+          "chunk_id": "p02-b2c61bd20ab8",
+          "address": "https://www.gov.uk/renew-adult-passport/renew"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.562,
+          "source_id": "p03",
+          "chunk_id": "p03-845d4c539015",
+          "address": "https://www.gov.uk/get-a-child-passport/renew-a-child-passport"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.56,
+          "source_id": "p02",
+          "chunk_id": "p02-41e522dd79b7",
+          "address": "https://www.gov.uk/renew-adult-passport"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.555,
+          "source_id": "p08",
+          "chunk_id": "p08-7332c57e56f0",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "question": "How do I apply for a Hungarian passport?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.605,
+          "source_id": "p01",
+          "chunk_id": "p01-b1d1f9ed602b",
+          "address": "https://www.gov.uk/apply-first-adult-passport/apply-online"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.597,
+          "source_id": "p08",
+          "chunk_id": "p08-7ddf4f74054a",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.59,
+          "source_id": "p01",
+          "chunk_id": "p01-25007ec33530",
+          "address": "https://www.gov.uk/apply-first-adult-passport/apply-by-post"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.582,
+          "source_id": "p03",
+          "chunk_id": "p03-a5700394639c",
+          "address": "https://www.gov.uk/get-a-child-passport/change-name-or-personal-details-on-a-child-passport"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.579,
+          "source_id": "p03",
+          "chunk_id": "p03-a1495284a692",
+          "address": "https://www.gov.uk/get-a-child-passport/replace-a-lost-stolen-or-damaged-child-passport"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "question": "How long does it take to get a visa for Hungary?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.563,
+          "source_id": "p10",
+          "chunk_id": "p10-b8a7b4869c21",
+          "address": "https://www.gov.uk/government/organisations/hm-passport-office/about/about-our-services"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.552,
+          "source_id": "p08",
+          "chunk_id": "p08-8a8cb7fe6a63",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.538,
+          "source_id": "p11",
+          "chunk_id": "p11-8b4b9138a950",
+          "address": "https://www.gov.uk/get-a-passport-urgently"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.521,
+          "source_id": "p11",
+          "chunk_id": "p11-d6881d1d52d7",
+          "address": "https://www.gov.uk/get-a-passport-urgently"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.519,
+          "source_id": "p03",
+          "chunk_id": "p03-5c77a7ac2960",
+          "address": "https://www.gov.uk/get-a-child-passport"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "question": "Can I travel to Hungary with my UK driving licence as ID?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.524,
+          "source_id": "p08",
+          "chunk_id": "p08-2045908ea6c2",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.512,
+          "source_id": "p06",
+          "chunk_id": "p06-f83e5e4641e2",
+          "address": "https://www.gov.uk/confirm-identity-online-for-passport-application"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.504,
+          "source_id": "p06",
+          "chunk_id": "p06-4d26edefce97",
+          "address": "https://www.gov.uk/confirm-identity-online-for-passport-application"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.492,
+          "source_id": "p13",
+          "chunk_id": "p13-53b595838abd",
+          "address": "https://www.gov.uk/passport-advice-line"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.492,
+          "source_id": "p08",
+          "chunk_id": "p08-6c9a7288ef0d",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        }
+      ]
+    }
+  ],
+  "answerable": [
+    {
+      "id": "s1",
+      "question": "What documents do I send for a child's first passport?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.795,
+          "source_id": "p03",
+          "chunk_id": "p03-360a1a34047e",
+          "address": "https://www.gov.uk/get-a-child-passport/first-child-passport"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.78,
+          "source_id": "p03",
+          "chunk_id": "p03-d98ce38e5b00",
+          "address": "https://www.gov.uk/get-a-child-passport/first-child-passport"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.761,
+          "source_id": "p03",
+          "chunk_id": "p03-5f6229c6b738",
+          "address": "https://www.gov.uk/get-a-child-passport/first-child-passport"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.74,
+          "source_id": "p01",
+          "chunk_id": "p01-dfe5c95d7ba8",
+          "address": "https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.74,
+          "source_id": "p03",
+          "chunk_id": "p03-af3f9d9bdde7",
+          "address": "https://www.gov.uk/get-a-child-passport/first-child-passport"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "question": "What do I send if my child's passport should show a different surname from her birth certificate?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.743,
+          "source_id": "p04",
+          "chunk_id": "p04-9d9d678e8e80",
+          "address": "https://www.gov.uk/changing-passport-information/divorce-or-returning-to-a-previous-surname"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.714,
+          "source_id": "p08",
+          "chunk_id": "p08-3bb92af551cd",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.705,
+          "source_id": "p03",
+          "chunk_id": "p03-a5700394639c",
+          "address": "https://www.gov.uk/get-a-child-passport/change-name-or-personal-details-on-a-child-passport"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.701,
+          "source_id": "p03",
+          "chunk_id": "p03-698438b3eaf1",
+          "address": "https://www.gov.uk/get-a-child-passport/change-name-or-personal-details-on-a-child-passport"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.698,
+          "source_id": "p03",
+          "chunk_id": "p03-e7f6a92bd8c5",
+          "address": "https://www.gov.uk/get-a-child-passport/surrogacy-and-sperm-donation"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "question": "How long does it take to get a passport?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.749,
+          "source_id": "p10",
+          "chunk_id": "p10-b8a7b4869c21",
+          "address": "https://www.gov.uk/government/organisations/hm-passport-office/about/about-our-services"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.741,
+          "source_id": "p08",
+          "chunk_id": "p08-8a8cb7fe6a63",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.728,
+          "source_id": "p11",
+          "chunk_id": "p11-8b4b9138a950",
+          "address": "https://www.gov.uk/get-a-passport-urgently"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.721,
+          "source_id": "p03",
+          "chunk_id": "p03-5c77a7ac2960",
+          "address": "https://www.gov.uk/get-a-child-passport"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.714,
+          "source_id": "p11",
+          "chunk_id": "p11-d6881d1d52d7",
+          "address": "https://www.gov.uk/get-a-passport-urgently"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "question": "Who signs the passport application form for a child aged 12?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.74,
+          "source_id": "p08",
+          "chunk_id": "p08-b582f02e029f",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.716,
+          "source_id": "p03",
+          "chunk_id": "p03-3ec88c511035",
+          "address": "https://www.gov.uk/get-a-child-passport/renew-a-child-passport"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.705,
+          "source_id": "p03",
+          "chunk_id": "p03-7915d649be9d",
+          "address": "https://www.gov.uk/get-a-child-passport/replace-a-lost-stolen-or-damaged-child-passport"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.699,
+          "source_id": "p08",
+          "chunk_id": "p08-b142a99d40e6",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.698,
+          "source_id": "p08",
+          "chunk_id": "p08-68ea5c6b39be",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "question": "Which office issues a copy of a lost birth certificate?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.616,
+          "source_id": "p12",
+          "chunk_id": "p12-77db2978550c",
+          "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.614,
+          "source_id": "p12",
+          "chunk_id": "p12-d0e9dc020ba4",
+          "address": "https://www.gov.uk/order-copy-birth-death-marriage-certificate"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.6,
+          "source_id": "p08",
+          "chunk_id": "p08-f7862db8a7f9",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.587,
+          "source_id": "p03",
+          "chunk_id": "p03-a1495284a692",
+          "address": "https://www.gov.uk/get-a-child-passport/replace-a-lost-stolen-or-damaged-child-passport"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.581,
+          "source_id": "p08",
+          "chunk_id": "p08-07da5c3e1560",
+          "address": "https://www.gov.uk/government/publications/applying-for-a-passport/guidance-for-paper-passport-applications-accessible"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "question": "What documents do I need for my first adult passport application?",
+      "passages": [
+        {
+          "rank": 1,
+          "similarity": 0.775,
+          "source_id": "p01",
+          "chunk_id": "p01-dfe5c95d7ba8",
+          "address": "https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply"
+        },
+        {
+          "rank": 2,
+          "similarity": 0.764,
+          "source_id": "p01",
+          "chunk_id": "p01-2412143fc97a",
+          "address": "https://www.gov.uk/apply-first-adult-passport/apply-by-post"
+        },
+        {
+          "rank": 3,
+          "similarity": 0.761,
+          "source_id": "p01",
+          "chunk_id": "p01-97ef115c54bd",
+          "address": "https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply"
+        },
+        {
+          "rank": 4,
+          "similarity": 0.754,
+          "source_id": "p01",
+          "chunk_id": "p01-25007ec33530",
+          "address": "https://www.gov.uk/apply-first-adult-passport/apply-by-post"
+        },
+        {
+          "rank": 5,
+          "similarity": 0.743,
+          "source_id": "p01",
+          "chunk_id": "p01-7d5d31bb4fb2",
+          "address": "https://www.gov.uk/apply-first-adult-passport/what-documents-you-need-to-apply"
+        }
+      ]
+    }
+  ]
+}

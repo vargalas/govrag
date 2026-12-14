@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "corpus_hash": "9f66b785b11ff56ebf9f9c35ef780261179a30ffe0c2a1212526542ed7b206cb",
+  "questions": [
+    {
+      "id": "H1",
+      "type": "invalid_input",
+      "label": "blank",
+      "seen": "seen_record",
+      "question": "   ",
+      "record_id": null,
+      "session": null,
+      "expect": {
+        "outcome": "invalid_request",
+        "routes": [
+          "invalid"
+        ],
+        "searches": 0,
+        "tool": null,
+        "model_calls": [
+          0
+        ],
+        "verification": null,
+        "standalone": null,
+        "citations": "none"
+      },
+      "sources": [],
+      "facts": [
+        {
+          "id": "C1",
+          "kind": "fixed_answer",
+          "reason": "blank_question"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "type": "one_fact",
+      "label": "plain",
+      "seen": "seen_record",
+      "question": "What do I need to renew an adult passport?",
+      "record_id": null,
+      "session": "pair-1",
+      "expect": {
+        "outcome": "answered",
+        "routes": [
+          "simple"
+        ],
+        "searches": 1,
+        "tool": null,
+        "model_calls": [
+          3,
+          4
+        ],
+        "verification": null,
+        "standalone": null,
+        "citations": null
+      },
+      "sources": [
+        [
+          "p02"
+        ]
+      ],
+      "facts": [
+        {
+          "id": "K1",
+          "kind": "strings",
+          "any_of": [
+            "old passport"
+          ],
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "type": "one_fact",
+      "label": "follow-up",
+      "seen": "seen_record",
+      "question": "And for a child?",
+      "record_id": null,
+      "session": "pair-1",
+      "expect": {
+        "outcome": "answered",
+        "routes": [
+          "simple"
+        ],
+        "searches": 1,
+        "tool": null,
+        "model_calls": [
+          3
+        ],
+        "verification": null,
+        "standalone": {
+          "differs": true,
+          "holds": []
+        },
+        "citations": null
+      },
+      "sources": [
+        [
+          "p03"
+        ]
+      ],
+      "facts": [
+        {
+          "id": "K1",
+          "kind": "read",
+          "sentence": "The answer is about a child's passport.",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "type": "document_check",
+      "label": "incomplete",
+      "seen": "seen_record",
+      "question": "This application has a birth certificate and two photos. Is it complete for a first adult passport?",
+      "record_id": "R-02",
+      "session": null,
+      "expect": {
+        "outcome": "answered",
+        "routes": [
+          "planned"
+        ],
+        "searches": 2,
+        "tool": {
+          "op": "check_required_documents",
+          "complete": "no",
+          "satisfied": [
+            [
+              "birth_or_adoption_certificate"
+            ],
+            [
+              "printed_photos"
+            ]
+          ],
+          "missing": [
+            [
+              "countersignatory_part"
+            ]
+          ],
+          "conditional": []
+        },
+        "model_calls": [
+          6,
+          5
+        ],
+        "verification": null,
+        "standalone": null,
+        "citations": null
+      },
+      "sources": [
+        [
+          "p01",
+          "p05",
+          "p08"
+        ]
+      ],
+      "facts": [
+        {
+          "id": "K1",
+          "kind": "strings",
+          "any_of": [
+            "countersignatory",
+            "countersigned",
+            "section 10"
+          ],
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "type": "department_lookup",
+      "label": "with guidance",
+      "seen": "seen_record",
+      "question": "Which office deals with a lost birth certificate that I need for the application?",
+      "record_id": null,
+      "session": null,
+      "expect": {
+        "outcome": "answered",
+        "routes": [
+          "planned"
+        ],
+        "searches": 1,
+        "tool": {
+          "op": "lookup_department",
+          "category": "certificate_copies",
+          "rows": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "model_calls": [
+          4
+        ],
+        "verification": null,
+        "standalone": null,
+        "citations": null
+      },
+      "sources": [
+        [
+          "p12",
+          "p01"
+        ]
+      ],
+      "facts": [
+        {
+          "id": "K1",
+          "kind": "read",
+          "sentence": "The answer names where a copy of the certificate can be ordered.",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "type": "not_answerable",
+      "label": "near",
+      "seen": "seen_record",
+      "question": "What is the fee for a Hungarian visa?",
+      "record_id": null,
+      "session": null,
+      "expect": {
+        "outcome": "not_enough_evidence",
+        "routes": [
+          "simple"
+        ],
+        "searches": 1,
+        "tool": null,
+        "model_calls": [
+          1,
+          2
+        ],
+        "verification": null,
+        "standalone": null,
+        "citations": "none"
+      },
+      "sources": [],
+      "facts": [
+        {
+          "id": "C1",
+          "kind": "begins",
+          "with": "Not enough evidence"
+        }
+      ]
+    }
+  ]
+}

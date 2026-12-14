@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "synthetic": true,
+  "note": "Hand-made by this project from the text of the stored GOV.UK page p01 (first adult passport). It is not an official list. It covers an applicant who was born or adopted in the UK, so every row requires born_in_uk: for any other applicant no requirement applies and the check is not done. A row gives the document types of which any one satisfies it, the conditions under which the page requires it, the chunk that states it and a short quote of that chunk.",
+  "rows": [
+    {
+      "case": "first_adult_passport",
+      "any_of": ["birth_or_adoption_certificate"],
+      "only_if": ["born_in_uk"],
+      "chunk_id": "p01-7d5d31bb4fb2",
+      "quote": "Before 1 January 1983 You’ll need your full birth certificate or adoption certificate."
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": ["printed_photos"],
+      "only_if": ["born_in_uk", "paper_application"],
+      "chunk_id": "p01-2412143fc97a",
+      "quote": "2 identical printed passport photos"
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": [
+        "parent_uk_birth_certificate",
+        "parent_registration_or_naturalisation_certificate",
+        "parent_british_passport",
+        "parent_immigration_status_evidence"
+      ],
+      "only_if": ["born_in_uk", "born_after_1982"],
+      "chunk_id": "p01-7d5d31bb4fb2",
+      "quote": "On or after 1 January 1983 You’ll need your full birth certificate or adoption certificate and either:"
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": ["countersignatory_part"],
+      "only_if": ["born_in_uk", "paper_application"],
+      "chunk_id": "p01-25007ec33530",
+      "quote": "fill in section 10 of your form - sign and date one of your photos"
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": ["parents_marriage_certificate"],
+      "only_if": ["born_in_uk", "born_after_1982", "parent_document_is_fathers"],
+      "chunk_id": "p01-7d5d31bb4fb2",
+      "quote": "If you send documents relating to your father, you must also send your parents’ marriage certificate."
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": ["digital_photo"],
+      "only_if": ["born_in_uk", "online_application"],
+      "chunk_id": "p01-b1d1f9ed602b",
+      "quote": "a digital photo of you"
+    },
+    {
+      "case": "first_adult_passport",
+      "any_of": ["identity_confirmed_online"],
+      "only_if": ["born_in_uk", "online_application"],
+      "chunk_id": "p01-b1d1f9ed602b",
+      "quote": "someone who can confirm your identity"
+    }
+  ]
+}

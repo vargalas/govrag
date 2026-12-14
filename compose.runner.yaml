@@ -1,0 +1,86 @@
+# GovRAG package, the Model Runner route: the chat model and the embedding model are served by
+# Docker Desktop's Model Runner, which runs llama.cpp on the host's GPU (a container on a Mac cannot
+# use the GPU, so the CPU route of compose.yaml takes minutes per answer). scripts/package.sh adds
+# this file to every Compose call when PACKAGE_MODEL_ROUTE is runner; it sets every PACKAGE_* value.
+# The CPU services llm, embed and model-verify move to a profile that nothing enables here, and
+# the API and the ingest job call the two models through the model gateway, which is the one
+# container of this route that is not on an internal network (deploy/gateway/Caddyfile).
+x-stack: "${PACKAGE_STACK:?run scripts/package.sh}"
+
+# The model names are those that `scripts/package.sh models` gives the two files in Model Runner.
+# The reasoning effort none stops Gemma from thinking before it answers, as the CPU server's
+# --reasoning off does. The limit of a call is far above what a slow, loaded Model Runner needs:
+# four prompts of about 7,800 tokens at once took 92 s, and a model that has to be loaded, 16 s.
+x-runner-env: &runner-env
+  GOVRAG_CHAT_BACKEND: openai-compatible
+  GOVRAG_EMBED_BACKEND: openai-compatible
+  GOVRAG_CHAT_BASE_URL: http://model-gateway:12434/engines/v1
+  GOVRAG_EMBED_BASE_URL: http://model-gateway:12434/engines/v1
+  GOVRAG_CHAT_MODEL: govrag/gemma-4-26b-a4b-it:q4_k_m
+  GOVRAG_EMBED_MODEL: govrag/bge-m3:q8_0
+  GOVRAG_CHAT_REASONING_EFFORT: none
+  GOVRAG_CHAT_TIMEOUT_S: ${PACKAGE_CHAT_TIMEOUT_S:-300}
+
+services:
+  # Caddy, as the sign-in proxy of compose.front.yaml runs it: unprivileged, a read-only root, and
+  # the one capability that the binary's own file capability needs to start.
+  model-gateway:
+    image: caddy:2-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648
+    pull_policy: never
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /config:uid=10001,gid=10001
+      - /data:uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes:
+      - ./deploy/gateway/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - model
+      - runner
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: "on-failure:3"
+    # The list of models answers only when Model Runner does: the gateway is healthy when the whole
+    # way to the host is open.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:12434/engines/v1/models"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  api:
+    environment: *runner-env
+
+  ingest:
+    environment: *runner-env
+    depends_on:
+      model-gateway:
+        condition: service_healthy
+
+  # The CPU route's model servers and their file check do not start. A list given here would be
+  # added to the list of compose.yaml, which holds the profile package that `up` enables.
+  llm:
+    profiles: !override [cpu]
+  embed:
+    profiles: !override [cpu]
+  model-verify:
+    profiles: !override [cpu]
+
+# The one network with a route out, for the gateway: Model Runner is a service of the host.
+networks:
+  runner:
+    driver: bridge

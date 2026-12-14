@@ -1,0 +1,203 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "govrag-api"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "govrag"
+          },
+          "spans": [
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "AQEBAQEBAQE=",
+              "parentSpanId": "",
+              "name": "POST /v1/runs",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1797155409000000000",
+              "endTimeUnixNano": "1797155411000000000",
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/v1/runs"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "AgICAgICAgI=",
+              "parentSpanId": "AQEBAQEBAQE=",
+              "name": "agent.run",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409005000000",
+              "endTimeUnixNano": "1797155410995000000",
+              "attributes": [
+                {
+                  "key": "run_id",
+                  "value": {
+                    "stringValue": "fixture-run-0001"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "AwMDAwMDAwM=",
+              "parentSpanId": "AgICAgICAgI=",
+              "name": "agent.validate",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409006000000",
+              "endTimeUnixNano": "1797155409007000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "BAQEBAQEBAQ=",
+              "parentSpanId": "AgICAgICAgI=",
+              "name": "agent.analyse_intent",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409008000000",
+              "endTimeUnixNano": "1797155409408000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "BQUFBQUFBQU=",
+              "parentSpanId": "BAQEBAQEBAQ=",
+              "name": "model.call",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409010000000",
+              "endTimeUnixNano": "1797155409405000000",
+              "attributes": [
+                {
+                  "key": "step",
+                  "value": {
+                    "stringValue": "intent"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "BgYGBgYGBgY=",
+              "parentSpanId": "AgICAgICAgI=",
+              "name": "agent.rag",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409410000000",
+              "endTimeUnixNano": "1797155409530000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "BwcHBwcHBwc=",
+              "parentSpanId": "BgYGBgYGBgY=",
+              "name": "rag.embed_query",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409412000000",
+              "endTimeUnixNano": "1797155409512000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "CAgICAgICAg=",
+              "parentSpanId": "BgYGBgYGBgY=",
+              "name": "rag.search",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409513000000",
+              "endTimeUnixNano": "1797155409516000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "CQkJCQkJCQk=",
+              "parentSpanId": "BgYGBgYGBgY=",
+              "name": "rag.select",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409517000000",
+              "endTimeUnixNano": "1797155409518000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "DAwMDAwMDAw=",
+              "parentSpanId": "AgICAgICAgI=",
+              "name": "agent.synthesise",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155410132000000",
+              "endTimeUnixNano": "1797155410992000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "DQ0NDQ0NDQ0=",
+              "parentSpanId": "DAwMDAwMDAw=",
+              "name": "model.call",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155410134000000",
+              "endTimeUnixNano": "1797155410984000000",
+              "attributes": [
+                {
+                  "key": "step",
+                  "value": {
+                    "stringValue": "synthesise"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "CgoKCgoKCgo=",
+              "parentSpanId": "AgICAgICAgI=",
+              "name": "agent.verify",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409531000000",
+              "endTimeUnixNano": "1797155410131000000",
+              "attributes": [],
+              "status": {}
+            },
+            {
+              "traceId": "AAECAwQFBgcICQoLDA0ODw==",
+              "spanId": "CwsLCwsLCws=",
+              "parentSpanId": "CgoKCgoKCgo=",
+              "name": "model.call",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797155409533000000",
+              "endTimeUnixNano": "1797155410123000000",
+              "attributes": [
+                {
+                  "key": "step",
+                  "value": {
+                    "stringValue": "grade"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

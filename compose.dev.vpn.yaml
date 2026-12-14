@@ -1,0 +1,13 @@
+# The owner's VPN route for the development services.
+# scripts/dev-services.sh adds this file only when .env sets DEV_SERVICES_VPN_ADDRESS to an
+# address of the 10 network that this Mac holds. PostgreSQL and Grafana are then published on
+# that address as well, each behind its own login. The telemetry intake has no login and stays
+# on 127.0.0.1. Without the address the file refuses to work: an empty host part would publish
+# on every address of the Mac.
+services:
+  postgres:
+    ports:
+      - "${DEV_SERVICES_VPN_ADDRESS:?DEV_SERVICES_VPN_ADDRESS is not set - scripts/dev-services.sh adds this file only with it}:15432:5432"
+  lgtm:
+    ports:
+      - "${DEV_SERVICES_VPN_ADDRESS:?DEV_SERVICES_VPN_ADDRESS is not set - scripts/dev-services.sh adds this file only with it}:13000:3000"

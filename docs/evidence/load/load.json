@@ -1,0 +1,657 @@
+{
+  "format": 1,
+  "date": "2026-12-13",
+  "concurrency": 4,
+  "queries": 50,
+  "completed": 50,
+  "errors": 0,
+  "errors_by_kind": {},
+  "call_errors_by_type": {},
+  "degraded": [],
+  "latency": {
+    "n": 50,
+    "method": "nearest-rank",
+    "min_s": 7.282,
+    "mean_s": 52.4617,
+    "max_s": 116.062,
+    "p50_s": 41.981,
+    "p95_s": 109.552,
+    "p99_s": 116.062
+  },
+  "throughput": {
+    "completed": 50,
+    "running_s": 672.231,
+    "per_hour": 267.76509860449755,
+    "per_minute": 4.462751643408293,
+    "segments": 1
+  },
+  "medians_by_type": {
+    "simple": {
+      "n": 25,
+      "median_s": 33.15
+    },
+    "check": {
+      "n": 10,
+      "median_s": 87.479
+    },
+    "lookup": {
+      "n": 5,
+      "median_s": 71.006
+    },
+    "several_parts": {
+      "n": 5,
+      "median_s": 96.511
+    },
+    "not_answerable": {
+      "n": 5,
+      "median_s": 8.139
+    }
+  },
+  "steps": {
+    "rows": [
+      {
+        "step": "synthesise",
+        "seconds": 895.195575,
+        "share": 0.34171007923761887
+      },
+      {
+        "step": "verify",
+        "seconds": 674.240248,
+        "share": 0.2573679930994652
+      },
+      {
+        "step": "plan",
+        "seconds": 604.7238320000001,
+        "share": 0.23083249551316937
+      },
+      {
+        "step": "analyse_intent",
+        "seconds": 436.40632399999987,
+        "share": 0.16658308387397686
+      },
+      {
+        "step": "rag",
+        "seconds": 9.156958999999999,
+        "share": 0.003495353722526641
+      },
+      {
+        "step": "execute_task",
+        "seconds": 0.027028,
+        "share": 1.0317008126000135e-05
+      },
+      {
+        "step": "validate",
+        "seconds": 0.0017750000000000003,
+        "share": 6.775451170508451e-07
+      }
+    ],
+    "bottleneck": {
+      "step": "synthesise",
+      "seconds": 895.195575,
+      "share": 0.34171007923761887
+    },
+    "nodes_s": 2619.751741,
+    "client_s": 2623.0850000000005
+  },
+  "cost": {
+    "cost_usd": null,
+    "calls": 172,
+    "calls_without_cost": 234
+  },
+  "warmup_cost": {
+    "cost_usd": null,
+    "calls": 18,
+    "calls_without_cost": 24
+  },
+  "replied": {
+    "chat": [
+      {
+        "model": "unlisted",
+        "provider": null,
+        "calls": 190
+      }
+    ],
+    "embeddings": [
+      {
+        "model": "govrag/bge-m3:q8_0",
+        "system_fingerprint": null,
+        "count": 68
+      }
+    ],
+    "embedding_providers": []
+  },
+  "results": [
+    {
+      "id": "L01",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 0.0,
+      "seconds": 50.859,
+      "cost_usd": null
+    },
+    {
+      "id": "L02",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 0.001,
+      "seconds": 110.567,
+      "cost_usd": null
+    },
+    {
+      "id": "L03",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 0.001,
+      "seconds": 45.293,
+      "cost_usd": null
+    },
+    {
+      "id": "L04",
+      "type": "lookup",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 0.002,
+      "seconds": 73.466,
+      "cost_usd": null
+    },
+    {
+      "id": "L05",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 45.295,
+      "seconds": 33.15,
+      "cost_usd": null
+    },
+    {
+      "id": "L06",
+      "type": "several_parts",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 50.86,
+      "seconds": 96.511,
+      "cost_usd": null
+    },
+    {
+      "id": "L07",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 73.468,
+      "seconds": 28.356,
+      "cost_usd": null
+    },
+    {
+      "id": "L08",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 78.445,
+      "seconds": 70.39,
+      "cost_usd": null
+    },
+    {
+      "id": "L09",
+      "type": "not_answerable",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 101.824,
+      "seconds": 7.282,
+      "cost_usd": null
+    },
+    {
+      "id": "L10",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 109.107,
+      "seconds": 51.227,
+      "cost_usd": null
+    },
+    {
+      "id": "L11",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 110.569,
+      "seconds": 34.465,
+      "cost_usd": null
+    },
+    {
+      "id": "L12",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 145.035,
+      "seconds": 82.521,
+      "cost_usd": null
+    },
+    {
+      "id": "L13",
+      "type": "simple",
+      "route": "planned",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 147.37,
+      "seconds": 40.551,
+      "cost_usd": null
+    },
+    {
+      "id": "L14",
+      "type": "lookup",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 148.835,
+      "seconds": 36.734,
+      "cost_usd": null
+    },
+    {
+      "id": "L15",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 160.334,
+      "seconds": 82.783,
+      "cost_usd": null
+    },
+    {
+      "id": "L16",
+      "type": "several_parts",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 185.569,
+      "seconds": 109.429,
+      "cost_usd": null
+    },
+    {
+      "id": "L17",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 187.922,
+      "seconds": 43.213,
+      "cost_usd": null
+    },
+    {
+      "id": "L18",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 227.556,
+      "seconds": 88.422,
+      "cost_usd": null
+    },
+    {
+      "id": "L19",
+      "type": "not_answerable",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 231.135,
+      "seconds": 13.637,
+      "cost_usd": null
+    },
+    {
+      "id": "L20",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 243.118,
+      "seconds": 24.098,
+      "cost_usd": null
+    },
+    {
+      "id": "L21",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 244.773,
+      "seconds": 33.307,
+      "cost_usd": null
+    },
+    {
+      "id": "L22",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 267.216,
+      "seconds": 98.97,
+      "cost_usd": null
+    },
+    {
+      "id": "L23",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 278.08,
+      "seconds": 23.486,
+      "cost_usd": null
+    },
+    {
+      "id": "L24",
+      "type": "lookup",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 294.998,
+      "seconds": 94.188,
+      "cost_usd": null
+    },
+    {
+      "id": "L25",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 301.566,
+      "seconds": 40.124,
+      "cost_usd": null
+    },
+    {
+      "id": "L26",
+      "type": "several_parts",
+      "route": "planned",
+      "outcome": "partly_answered",
+      "error": null,
+      "start_s": 315.979,
+      "seconds": 75.958,
+      "cost_usd": null
+    },
+    {
+      "id": "L27",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 341.69,
+      "seconds": 41.981,
+      "cost_usd": null
+    },
+    {
+      "id": "L28",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 366.186,
+      "seconds": 76.764,
+      "cost_usd": null
+    },
+    {
+      "id": "L29",
+      "type": "not_answerable",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 383.671,
+      "seconds": 8.139,
+      "cost_usd": null
+    },
+    {
+      "id": "L30",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 389.186,
+      "seconds": 21.573,
+      "cost_usd": null
+    },
+    {
+      "id": "L31",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 391.811,
+      "seconds": 45.04,
+      "cost_usd": null
+    },
+    {
+      "id": "L32",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 391.938,
+      "seconds": 87.479,
+      "cost_usd": null
+    },
+    {
+      "id": "L33",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 410.759,
+      "seconds": 22.343,
+      "cost_usd": null
+    },
+    {
+      "id": "L34",
+      "type": "lookup",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 433.102,
+      "seconds": 43.64,
+      "cost_usd": null
+    },
+    {
+      "id": "L35",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 436.851,
+      "seconds": 29.706,
+      "cost_usd": null
+    },
+    {
+      "id": "L36",
+      "type": "several_parts",
+      "route": "planned",
+      "outcome": "partly_answered",
+      "error": null,
+      "start_s": 442.951,
+      "seconds": 116.062,
+      "cost_usd": null
+    },
+    {
+      "id": "L37",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 466.557,
+      "seconds": 29.205,
+      "cost_usd": null
+    },
+    {
+      "id": "L38",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 476.742,
+      "seconds": 101.63,
+      "cost_usd": null
+    },
+    {
+      "id": "L39",
+      "type": "not_answerable",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 479.417,
+      "seconds": 18.746,
+      "cost_usd": null
+    },
+    {
+      "id": "L40",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 495.762,
+      "seconds": 26.487,
+      "cost_usd": null
+    },
+    {
+      "id": "L41",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 498.163,
+      "seconds": 32.943,
+      "cost_usd": null
+    },
+    {
+      "id": "L42",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 522.251,
+      "seconds": 109.552,
+      "cost_usd": null
+    },
+    {
+      "id": "L43",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 531.107,
+      "seconds": 25.926,
+      "cost_usd": null
+    },
+    {
+      "id": "L44",
+      "type": "lookup",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 557.033,
+      "seconds": 71.006,
+      "cost_usd": null
+    },
+    {
+      "id": "L45",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 559.013,
+      "seconds": 28.554,
+      "cost_usd": null
+    },
+    {
+      "id": "L46",
+      "type": "several_parts",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 578.372,
+      "seconds": 85.595,
+      "cost_usd": null
+    },
+    {
+      "id": "L47",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 587.568,
+      "seconds": 39.251,
+      "cost_usd": null
+    },
+    {
+      "id": "L48",
+      "type": "check",
+      "route": "planned",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 626.82,
+      "seconds": 45.411,
+      "cost_usd": null
+    },
+    {
+      "id": "L49",
+      "type": "not_answerable",
+      "route": "simple",
+      "outcome": "not_enough_evidence",
+      "error": null,
+      "start_s": 628.04,
+      "seconds": 7.646,
+      "cost_usd": null
+    },
+    {
+      "id": "L50",
+      "type": "simple",
+      "route": "simple",
+      "outcome": "answered",
+      "error": null,
+      "start_s": 631.803,
+      "seconds": 19.419,
+      "cost_usd": null
+    }
+  ],
+  "warmup": [
+    {
+      "id": "U1",
+      "outcome": "answered",
+      "error": null,
+      "seconds": 10.887
+    },
+    {
+      "id": "U2",
+      "outcome": "answered",
+      "error": null,
+      "seconds": 20.843
+    },
+    {
+      "id": "U3",
+      "outcome": "answered",
+      "error": null,
+      "seconds": 14.461
+    },
+    {
+      "id": "U4",
+      "outcome": "answered",
+      "error": null,
+      "seconds": 38.615
+    },
+    {
+      "id": "U5",
+      "outcome": "answered",
+      "error": null,
+      "seconds": 17.061
+    }
+  ]
+}

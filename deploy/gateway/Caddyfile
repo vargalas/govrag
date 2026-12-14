@@ -1,0 +1,27 @@
+# GovRAG package, Model Runner route: the model gateway. Every other container of the package has no
+# route out, and none gets one. The gateway has: it is on a bridge network and reaches Docker
+# Desktop's Model Runner, which runs the two models on the host's GPU. It forwards the three
+# inference endpoints that GovRAG calls and refuses everything else, so nothing that reaches it can
+# pull, configure or delete a model, and it is no way out to any other address.
+{
+	admin off
+	auto_https off
+}
+
+:12434 {
+	log {
+		output stdout
+	}
+
+	@inference path /engines/v1/models /engines/v1/chat/completions /engines/v1/embeddings
+	handle @inference {
+		# Host: model-runner.docker.internal:80, as if a client of the host had asked.
+		reverse_proxy http://model-runner.docker.internal:80 {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	handle {
+		respond "The gateway serves the model endpoints only." 404
+	}
+}

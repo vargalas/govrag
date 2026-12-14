@@ -1,0 +1,14 @@
+{
+  "record_id": "R-03",
+  "synthetic": true,
+  "label": "Fictitious application 3: first adult passport, paper form, applicant born in the UK in 1975, complete",
+  "case": "first_adult_passport",
+  "route": "paper",
+  "born_in": "uk",
+  "date_of_birth": "1975-03-02",
+  "documents": [
+    "birth_or_adoption_certificate",
+    "printed_photos",
+    "countersignatory_part"
+  ]
+}

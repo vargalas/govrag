@@ -1,0 +1,65 @@
+# GovRAG development services (Phases 2 to 6): PostgreSQL with pgvector, and Grafana LGTM.
+# This is not the package's Compose file: that one is built in Phase 6.1.
+# Start and stop through scripts/dev-services.sh, which injects the passwords with dotenvx.
+# Every port here is published on 127.0.0.1. On the owner's Mac the script also adds
+# compose.dev.vpn.yaml, which publishes PostgreSQL and Grafana on the VPN address .env sets.
+name: govrag-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-govrag}
+      POSTGRES_DB: ${POSTGRES_DB:-govrag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set - run scripts/dev-services.sh secrets}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    mem_limit: 4g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\" -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  lgtm:
+    image: grafana/otel-lgtm:0.43.0@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD is not set - run scripts/dev-services.sh secrets}
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      # Usage reports off (ruling 107). Retention (D4, D3-08): nothing is deleted automatically;
+      # Loki deletes nothing while its compactor retention is off, its default. The reset is
+      # scripts/dev-services.sh reset --yes-delete-data. created-timestamp-zero-ingestion lets
+      # increase() and rate() count the first sample of a new OTLP series.
+      LOKI_EXTRA_ARGS: "-reporting.enabled=false"
+      TEMPO_EXTRA_ARGS: "-reporting.enabled=false -backend-scheduler.provider.work.compaction.block-retention=876000h -backend-worker.compaction.block-retention=876000h"
+      PYROSCOPE_EXTRA_ARGS: "-usage-stats.enabled=false"
+      PROMETHEUS_EXTRA_ARGS: "--storage.tsdb.retention.time=100y --enable-feature=created-timestamp-zero-ingestion"
+    ports:
+      - "127.0.0.1:13000:3000"
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - lgtm-data:/data
+      # GovRAG's dashboards (D3-07), read-only, next to the image's own.
+      - ./observability/grafana/provisioning/govrag.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/govrag.yaml:ro
+      - ./observability/grafana/dashboards:/otel-lgtm/govrag-dashboards:ro
+    mem_limit: 4g
+    healthcheck:
+      test: ["CMD", "/otel-lgtm/docker/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+
+volumes:
+  pgdata:
+  lgtm-data:

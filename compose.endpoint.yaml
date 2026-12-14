@@ -1,0 +1,57 @@
+# GovRAG package, the endpoint route: the chat model and the embedding model are served by a model
+# server of your own that speaks the OpenAI API (a /chat/completions, an /embeddings and a /models
+# route). scripts/package.sh adds this file to every Compose call when PACKAGE_MODEL_ROUTE is
+# endpoint; it never takes the route by itself, so the shell or .env has to name it.
+# No model container, no model gateway and no model file are part of this route: the CPU services
+# llm, embed and model-verify move to a profile that nothing enables here, as in the runner route.
+# The API and the ingest job call your server directly. They are the two containers that get
+# the one network with a route out, egress, and only on this route: every other container keeps
+# the networks it has in compose.yaml, and none of them can leave the machine.
+# The four PACKAGE_CHAT_* and PACKAGE_EMBED_* values below are required; the two keys and the
+# reasoning effort are not: a server that wants no key leaves them out (the API sends "not-needed"),
+# and one that wants them has them stored encrypted in .env, from where dotenvx hands them to
+# Compose and they reach the containers by their GOVRAG_* names. Nothing here holds a key.
+x-stack: "${PACKAGE_STACK:?run scripts/package.sh}"
+
+# The server's own address, model names and keys. The limit of a call is that of the runner route:
+# far above what a loaded server needs, and below the CPU route's 45 minutes. No reasoning effort
+# is sent unless PACKAGE_CHAT_REASONING_EFFORT names one: a server that does not know the setting
+# may refuse it, and one whose model thinks before it answers uses up the output cap of a call
+# (Model Runner's gemma does, and needs none, as compose.runner.yaml sends).
+x-endpoint-env: &endpoint-env
+  GOVRAG_CHAT_BACKEND: openai-compatible
+  GOVRAG_EMBED_BACKEND: openai-compatible
+  GOVRAG_CHAT_BASE_URL: ${PACKAGE_CHAT_URL:?PACKAGE_CHAT_URL is not set - the endpoint route needs it}
+  GOVRAG_EMBED_BASE_URL: ${PACKAGE_EMBED_URL:?PACKAGE_EMBED_URL is not set - the endpoint route needs it}
+  GOVRAG_CHAT_MODEL: ${PACKAGE_CHAT_MODEL:?PACKAGE_CHAT_MODEL is not set - the endpoint route needs it}
+  GOVRAG_EMBED_MODEL: ${PACKAGE_EMBED_MODEL:?PACKAGE_EMBED_MODEL is not set - the endpoint route needs it}
+  GOVRAG_CHAT_REASONING_EFFORT: ${PACKAGE_CHAT_REASONING_EFFORT:-}
+  GOVRAG_CHAT_API_KEY: ${PACKAGE_CHAT_KEY:-}
+  GOVRAG_EMBED_API_KEY: ${PACKAGE_EMBED_KEY:-}
+  GOVRAG_CHAT_TIMEOUT_S: ${PACKAGE_CHAT_TIMEOUT_S:-300}
+
+services:
+  api:
+    environment: *endpoint-env
+    networks:
+      - egress
+
+  ingest:
+    environment: *endpoint-env
+    networks:
+      - egress
+
+  # The CPU route's model servers and their file check do not start. A list given here would be
+  # added to the list of compose.yaml, which holds the profile package that `up` enables.
+  llm:
+    profiles: !override [cpu]
+  embed:
+    profiles: !override [cpu]
+  model-verify:
+    profiles: !override [cpu]
+
+# The one network with a route out, for the API and the ingest job: your model server is outside
+# the package. Only they are on it.
+networks:
+  egress:
+    driver: bridge

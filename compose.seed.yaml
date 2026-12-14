@@ -1,0 +1,8 @@
+# A folder that already holds the model files, mounted read-only for the one job that fetches
+# them (D6.1-18). scripts/package.sh adds this file when PACKAGE_MODEL_SEED_DIR names a folder.
+x-stack: "${PACKAGE_STACK:?run scripts/package.sh}"
+
+services:
+  model-fetch:
+    volumes:
+      - ${PACKAGE_MODEL_SEED_DIR:?run scripts/package.sh}:/seed:ro

@@ -1,0 +1,6 @@
+*
+!build/package/requirements.txt
+!build/package/dist/
+!data/corpus/
+!data/records/
+!data/lookup/

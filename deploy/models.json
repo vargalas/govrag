@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "repository": "lmstudio-community/gemma-4-26B-A4B-it-GGUF",
+      "revision": "f6e6747823b2912661935db7e0009287c4838073",
+      "file": "gemma-4-26B-A4B-it-Q4_K_M.gguf",
+      "path": "lmstudio-community/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q4_K_M.gguf",
+      "bytes": 16796017248,
+      "sha256": "e19514d9541344001cb7c8eaf88704b8bf2e5d8f4e9aac12402eed360cffdfc4",
+      "quantisation": "4-bit, Q4_K_M",
+      "licence": "Apache-2.0, the licence of google/gemma-4-26B-A4B-it and of this repository on Hugging Face (checked 2026-12-13)"
+    },
+    {
+      "repository": "ggml-org/bge-m3-Q8_0-GGUF",
+      "revision": "9eba04c5d75ba5a1595e45de734d36bef4e5cb98",
+      "file": "bge-m3-q8_0.gguf",
+      "path": "ggml-org/bge-m3-Q8_0-GGUF/bge-m3-q8_0.gguf",
+      "bytes": 634553760,
+      "sha256": "aa473d51f451a22f0fcf39ba3330c14bed38a385712b1113440f69df4047a173",
+      "quantisation": "8-bit, Q8_0",
+      "licence": "MIT"
+    }
+  ]
+}

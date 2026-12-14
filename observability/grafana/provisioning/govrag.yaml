@@ -1,0 +1,11 @@
+# GovRAG's three dashboards (Phase 3, D3-07), next to the image's own. Read-only: they are
+# changed in observability/grafana/dashboards/, not in Grafana.
+apiVersion: 1
+providers:
+  - name: govrag
+    folder: GovRAG
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /otel-lgtm/govrag-dashboards

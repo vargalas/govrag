@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "mix": [
+    "invalid",
+    "simple",
+    "simple",
+    "check",
+    "lookup",
+    "not_answerable"
+  ],
+  "queries": [
+    {
+      "id": "H1",
+      "block": 1,
+      "type": "invalid",
+      "label": null,
+      "drawn_from": "H1",
+      "record_id": null,
+      "query": "   "
+    },
+    {
+      "id": "H2",
+      "block": 1,
+      "type": "simple",
+      "label": null,
+      "drawn_from": "H2",
+      "record_id": null,
+      "query": "What do I need to renew an adult passport?"
+    },
+    {
+      "id": "H3",
+      "block": 1,
+      "type": "simple",
+      "label": null,
+      "drawn_from": "H3",
+      "record_id": null,
+      "query": "And for a child?"
+    },
+    {
+      "id": "H4",
+      "block": 1,
+      "type": "check",
+      "label": null,
+      "drawn_from": "H4",
+      "record_id": "R-02",
+      "query": "This application has a birth certificate and two photos. Is it complete for a first adult passport?"
+    },
+    {
+      "id": "H5",
+      "block": 1,
+      "type": "lookup",
+      "label": null,
+      "drawn_from": "H5",
+      "record_id": null,
+      "query": "Which office deals with a lost birth certificate that I need for the application?"
+    },
+    {
+      "id": "H6",
+      "block": 1,
+      "type": "not_answerable",
+      "label": "near",
+      "drawn_from": "H6",
+      "record_id": null,
+      "query": "What is the fee for a Hungarian visa?"
+    }
+  ],
+  "warmup": [],
+  "smoke": []
+}

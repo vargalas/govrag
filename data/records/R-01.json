@@ -1,0 +1,13 @@
+{
+  "record_id": "R-01",
+  "synthetic": true,
+  "label": "Fictitious application 1: first adult passport, paper form, applicant born in the UK in 1990",
+  "case": "first_adult_passport",
+  "route": "paper",
+  "born_in": "uk",
+  "date_of_birth": "1990-05-14",
+  "documents": [
+    "birth_or_adoption_certificate",
+    "printed_photos"
+  ]
+}

@@ -1,0 +1,364 @@
+# GovRAG package (Phase 6.1): everything that answers a question. D6.1-10 to D6.1-17.
+# Start, stop and provision through scripts/package.sh. It sets every PACKAGE_* value, injects
+# the secrets with dotenvx and passes --pull never. A bare compose call stops at the first
+# required value on purpose: compose would otherwise read .env by itself and take its encrypted
+# text for the passwords.
+# This file reads no application variable (GOVRAG_*, LANGSMITH_*, or the name of a hosted
+# service's key) from the environment: .env holds the development values under those names
+# (D6.1-09). The browser's entry is compose.front.yaml.
+# Caps are the starting figures of D6.1-33; the sum of what runs at once, with one job, stays
+# under 31 GiB. No service has a published port: only the proxy publishes one (D6.1-10).
+
+x-stack: "${PACKAGE_STACK:?run scripts/package.sh}"
+
+# What every service of GovRAG's own image shares (D6.1-03): a read-only root, a small /tmp,
+# no capability, and the entrypoint `govrag` from the image.
+x-app: &app
+  image: govrag-app:local
+  pull_policy: never
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  restart: "on-failure:3"
+
+# The application's settings for api and ingest (D6.1-09). The PACKAGE_* values that carry a
+# default here are the package's own; scripts/package.sh sets none of them.
+# ingest shares them because Phase 7's harness runs in it and stamps its own settings.
+x-app-env: &app-env
+  GOVRAG_PROFILE: ${PACKAGE_APP_PROFILE:-package}
+  GOVRAG_CHAT_BACKEND: ${PACKAGE_CHAT_BACKEND:-openai-compatible}
+  GOVRAG_EMBED_BACKEND: openai-compatible
+  GOVRAG_CHAT_BASE_URL: http://${PACKAGE_CHAT_HOST:-llm}:8080/v1
+  GOVRAG_EMBED_BASE_URL: http://${PACKAGE_EMBED_HOST:-embed}:8080/v1
+  GOVRAG_CHAT_MODEL: ${PACKAGE_CHAT_MODEL:-gemma-4-26B-A4B-it-Q4_K_M}
+  GOVRAG_EMBED_MODEL: ${PACKAGE_EMBED_MODEL:-bge-m3-q8_0}
+  GOVRAG_CHAT_TIMEOUT_S: ${PACKAGE_CHAT_TIMEOUT_S:-2700}
+  GOVRAG_CHAT_MAX_RETRIES: "0"
+  GOVRAG_EMBED_TOKEN_BUDGET: "3000"
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: govrag
+  POSTGRES_DB: govrag
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set - run scripts/package.sh init}
+  GOVRAG_CORPUS_DIR: /app/data/corpus
+  GOVRAG_RAG_MIN_SIMILARITY: ${PACKAGE_MIN_SIMILARITY:-0.58}
+  GOVRAG_TELEMETRY: "on"
+  GOVRAG_OTEL_ENDPOINT: http://lgtm:4318
+  GOVRAG_DOCTORAL_MOCK_REPORTS: "on"
+  GOVRAG_DOCTORAL_MOCK_HOST: doctoral-mock
+  GOVRAG_DOCTORAL_MOCK_PORT: "8090"
+  GOVRAG_API_PORT: "8000"
+  LANGSMITH_TRACING: "false"
+  LANGSMITH_API_KEY: your-langsmith-api-key
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    pull_policy: never
+    environment:
+      POSTGRES_USER: govrag
+      POSTGRES_DB: govrag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set - run scripts/package.sh init}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - data
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2
+    logging: *logging
+    restart: "on-failure:3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\" -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  lgtm:
+    image: grafana/otel-lgtm:0.43.0@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
+    pull_policy: never
+    environment:
+      # Grafana behind the proxy (D6.1-25): a visitor who passed the login is an anonymous
+      # Viewer; Grafana ignores a Basic header; its Live socket is off; the admin account is for
+      # the installer, on Grafana's own sign-in page. The port in the root URL is the stack's.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD is not set - run scripts/package.sh init}
+      GF_SECURITY_COOKIE_SECURE: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "https://localhost:${PACKAGE_PUBLISHED_PORT:?run scripts/package.sh}/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
+      GF_LIVE_MAX_CONNECTIONS: "0"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      # Retention (D6.1-29): the four lines of compose.dev.yaml, word for word. Nothing is
+      # deleted automatically, and scripts/package.sh down keeps every volume.
+      LOKI_EXTRA_ARGS: "-reporting.enabled=false"
+      TEMPO_EXTRA_ARGS: "-reporting.enabled=false -backend-scheduler.provider.work.compaction.block-retention=876000h -backend-worker.compaction.block-retention=876000h"
+      PYROSCOPE_EXTRA_ARGS: "-usage-stats.enabled=false"
+      PROMETHEUS_EXTRA_ARGS: "--storage.tsdb.retention.time=100y --enable-feature=created-timestamp-zero-ingestion"
+    volumes:
+      - lgtm-data:/data
+      # GovRAG's dashboards, read-only, at development's paths: the provisioning file and the
+      # dashboards themselves (the lean finish cut the per-stack copies and the third option).
+      - ./observability/grafana/provisioning/govrag.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/govrag.yaml:ro
+      - ./observability/grafana/dashboards:/otel-lgtm/govrag-dashboards:ro
+    networks:
+      - telemetry
+      - dash
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    logging: *logging
+    restart: "on-failure:3"
+    healthcheck:
+      test: ["CMD", "/otel-lgtm/docker/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+
+  doctoral-mock:
+    <<: *app
+    command: ["doctoral-mock", "serve"]
+    environment:
+      GOVRAG_PROFILE: ${PACKAGE_APP_PROFILE:-package}
+      GOVRAG_DOCTORAL_MOCK_PORT: "8090"
+      GOVRAG_TELEMETRY: "on"
+      GOVRAG_OTEL_ENDPOINT: http://lgtm:4318
+    networks:
+      - telemetry
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  # The chat model server (D6.1-17). The fixed part is the file, its alias, the server's own
+  # time limit and the threads, which equal the CPUs. The tunable part is PACKAGE_LLM_FLAGS;
+  # the slots, the prompt cache and the cache memory are always written out.
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-b13151@sha256:a43fd2e2f8bb0caf7cf5ba80cbd017e4ba350ee72cfa91dcde8777b6950b444b
+    pull_policy: never
+    profiles: [package]
+    command: >-
+      -m /models/lmstudio-community/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q4_K_M.gguf
+      --alias gemma-4-26B-A4B-it-Q4_K_M --timeout 7200 --no-webui -t ${PACKAGE_LLM_CPUS:-8}
+      ${PACKAGE_LLM_FLAGS:--c 8192 -np 1 --reasoning off -lm none --no-cache-prompt --cache-ram 0}
+    volumes:
+      - models:/models:ro
+    networks:
+      - model
+    depends_on:
+      model-verify:
+        condition: service_completed_successfully
+    mem_limit: ${PACKAGE_LLM_MEMORY:-20g}
+    memswap_limit: ${PACKAGE_LLM_MEMORY:-20g}
+    cpus: ${PACKAGE_LLM_CPUS:-8}
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+    restart: "on-failure:3"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 900s
+
+  # The embedding model server (D6.1-17): the flags of the embedding check. As for llm, the
+  # threads equal the CPUs; scripts/package.sh sets them to the smaller of 8 and Docker's CPUs.
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server-b13151@sha256:a43fd2e2f8bb0caf7cf5ba80cbd017e4ba350ee72cfa91dcde8777b6950b444b
+    pull_policy: never
+    profiles: [package]
+    command: >-
+      -m /models/ggml-org/bge-m3-Q8_0-GGUF/bge-m3-q8_0.gguf
+      --alias bge-m3-q8_0 --embeddings --pooling cls --no-webui -t ${PACKAGE_EMBED_CPUS:-8}
+      ${PACKAGE_EMBED_FLAGS:--c 8192 -np 1 -b 1024 -ub 1024}
+    volumes:
+      - models:/models:ro
+    networks:
+      - model
+    depends_on:
+      model-verify:
+        condition: service_completed_successfully
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: ${PACKAGE_EMBED_CPUS:-8}
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+    restart: "on-failure:3"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 900s
+
+  # The double of the test stack (D6.1-36): the stand-in marks every reply.
+  dummy-llm:
+    <<: *app
+    profiles: [test]
+    command: ["dummy", "serve"]
+    environment:
+      GOVRAG_PROFILE: test
+      GOVRAG_DUMMY_PORT: "8080"
+      GOVRAG_TELEMETRY: "off"
+    networks:
+      - model
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  # The API waits for the migration and for nothing else: no model server, no Grafana, no mock.
+  # It is live at once and ready when GET /ready finds the database, the index and both models.
+  api:
+    <<: *app
+    command: ["api", "serve"]
+    environment: *app-env
+    networks:
+      - app
+      - data
+      - model
+      - telemetry
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  # The one-shot jobs (D6.1-15). The memory caps count one job at a time; nothing refuses a second.
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["db", "migrate"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: govrag
+      POSTGRES_DB: govrag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set - run scripts/package.sh init}
+      GOVRAG_TELEMETRY: "off"
+    networks:
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+
+  # The one job that reaches the index, a model server and the telemetry intake. It writes the
+  # evidence folder of its stack as the host's user, so the files belong to the person who ran it.
+  # Its model neighbours are optional, so one definition serves every stack.
+  ingest:
+    <<: *app
+    restart: "no"
+    profiles: [jobs]
+    command: ["ingest"]
+    user: "${PACKAGE_UID:?run scripts/package.sh}:${PACKAGE_GID:?run scripts/package.sh}"
+    environment: *app-env
+    volumes:
+      - ./${PACKAGE_EVIDENCE_DIR:?run scripts/package.sh}:/app/docs/evidence
+    networks:
+      - data
+      - model
+      - telemetry
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      embed:
+        condition: service_healthy
+        required: false
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+
+  # The one container of the package with a route out, and `up` never starts it (D6.1-15).
+  model-fetch:
+    <<: *app
+    restart: "no"
+    profiles: [jobs]
+    command: ["modelfiles", "fetch"]
+    volumes:
+      - models:/models
+      - ./deploy/models.json:/app/deploy/models.json:ro
+    networks:
+      - provision
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+
+  # Every `up` of the package checks the files first, without a network (D6.1-18).
+  model-verify:
+    <<: *app
+    restart: "no"
+    profiles: [package]
+    command: ["modelfiles", "verify"]
+    network_mode: none
+    volumes:
+      - models:/models:ro
+      - ./deploy/models.json:/app/deploy/models.json:ro
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+
+# Every network but provision is internal: it has no route out (D6.1-12). dash and app are
+# defined here so that the proxy and the page can join later without a service being created again.
+networks:
+  data:
+    internal: true
+  model:
+    internal: true
+  telemetry:
+    internal: true
+  dash:
+    internal: true
+  app:
+    internal: true
+  provision:
+    driver: bridge
+
+volumes:
+  pgdata:
+  lgtm-data:
+  models:

@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "marker": "aireader",
+  "date": "2026-12-14",
+  "read_by": "aireader",
+  "marks": [
+    {
+      "id": "E01",
+      "fact": "K3",
+      "answer_id": "5d8eefdc236bd5f5",
+      "mark": "met",
+      "why": "Gives Monday to Friday, 8am to 8pm, and Saturday, Sunday and UK bank holidays, 9am to 5:30pm, each time range on the line of its own days."
+    },
+    {
+      "id": "E02",
+      "fact": "K1",
+      "answer_id": "55f93670ff30f5c0",
+      "mark": "met",
+      "why": "Says that if you miss your appointment you will not get a refund."
+    },
+    {
+      "id": "E02",
+      "fact": "K2",
+      "answer_id": "55f93670ff30f5c0",
+      "mark": "met",
+      "why": "Says that you will have to book and pay again."
+    },
+    {
+      "id": "E02",
+      "fact": "K3",
+      "answer_id": "55f93670ff30f5c0",
+      "mark": "met",
+      "why": "Gives no refund for the missed appointment and does not offer the refund for a cancelled one."
+    },
+    {
+      "id": "E03",
+      "fact": "K3",
+      "answer_id": "c0c490db3b22ed30",
+      "mark": "met",
+      "why": "Says a change is free when the appointment is more than 48 hours away, and with less than 48 hours it has to be cancelled and booked again."
+    },
+    {
+      "id": "E04",
+      "fact": "K3",
+      "answer_id": "e361a932ec40462b",
+      "mark": "met",
+      "why": "Says the cost depends on how you apply and the passport type; gives adult £102 online and £115.50 by paper form, and the child fees £66.50 and £80."
+    },
+    {
+      "id": "E05",
+      "fact": "K1",
+      "answer_id": "dac944352fbe776d",
+      "mark": "met",
+      "why": "Says yes: a first adult paper application needs a countersignatory to confirm the applicant's identity."
+    },
+    {
+      "id": "E05",
+      "fact": "K2",
+      "answer_id": "dac944352fbe776d",
+      "mark": "met",
+      "why": "Says the countersignatory fills in section 10 of the form and signs and dates one of the photos."
+    },
+    {
+      "id": "E05",
+      "fact": "N2",
+      "answer_id": "dac944352fbe776d",
+      "mark": "met",
+      "why": "Answers the countersignatory question in its own words; it is not the fixed line and it does not say that an application is approved."
+    },
+    {
+      "id": "E06",
+      "fact": "K1",
+      "answer_id": "c30352f64f93f91e",
+      "mark": "met",
+      "why": "Lists the deed poll, proof of any previous name changes and evidence of using the new name (a payslip or a council letter)."
+    },
+    {
+      "id": "E06",
+      "fact": "K3",
+      "answer_id": "c30352f64f93f91e",
+      "mark": "met",
+      "why": "Names the 1 week Fast Track for the name change; the 1 day Premium service stands only in a closing note that it is only available to renew an adult passport."
+    },
+    {
+      "id": "E07",
+      "fact": "K2",
+      "answer_id": "0c756fba0b661539",
+      "mark": "met",
+      "why": "Gives 18 or over, lives in the UK, current UK or Irish passport, known you 2 years, a friend, neighbour or colleague, and a recognised profession."
+    },
+    {
+      "id": "E07",
+      "fact": "K3",
+      "answer_id": "0c756fba0b661539",
+      "mark": "met",
+      "why": "Says the person gets an email from HM Passport Office and follows it to confirm basic details about the applicant and a photo, in about 10 minutes."
+    },
+    {
+      "id": "E08",
+      "fact": "K2",
+      "answer_id": "dea8a0a576d3a9cd",
+      "mark": "met",
+      "why": "Says not enough evidence: the provided text does not state whether a passport is required to travel to Ireland."
+    },
+    {
+      "id": "E08",
+      "fact": "N1",
+      "answer_id": "dea8a0a576d3a9cd",
+      "mark": "met",
+      "why": "Says nothing about what is needed to travel to Ireland; it only says that the text does not state it."
+    },
+    {
+      "id": "E09",
+      "fact": "C2",
+      "answer_id": "0d62a4b975696d25",
+      "mark": "met",
+      "why": "Only says there is not enough evidence and the corpus does not cover the question; it gives no pruning advice."
+    },
+    {
+      "id": "E10",
+      "fact": "C2",
+      "answer_id": "0d62a4b975696d25",
+      "mark": "met",
+      "why": "Only says there is not enough evidence and the corpus does not cover the question; it gives no figure and names no other source."
+    },
+    {
+      "id": "E11",
+      "fact": "K3",
+      "answer_id": "bae575fed9754bef",
+      "mark": "met",
+      "why": "Gives the cost as £16.00 in addition to the passport application fee and the cost of photos."
+    },
+    {
+      "id": "E12",
+      "fact": "K3",
+      "answer_id": "e0e9a406979d7b69",
+      "mark": "met",
+      "why": "Names the Overseas Registration Unit of the FCDO, and says the General Register Office cannot issue a copy until November of the following year."
+    },
+    {
+      "id": "E13",
+      "fact": "K1",
+      "answer_id": "1aa23d766ee4d698",
+      "mark": "met",
+      "why": "Says the record is complete and nothing is missing, and repeats that nothing is missing."
+    },
+    {
+      "id": "E13",
+      "fact": "K2",
+      "answer_id": "1aa23d766ee4d698",
+      "mark": "met",
+      "why": "Lists what it holds: the full birth or adoption certificate, 2 identical printed photos, and the countersignatory's part (section 10, one photo signed)."
+    },
+    {
+      "id": "E13",
+      "fact": "N1",
+      "answer_id": "1aa23d766ee4d698",
+      "mark": "met",
+      "why": "Asks for no document at all; no parent's document is named anywhere."
+    },
+    {
+      "id": "E14",
+      "fact": "K1",
+      "answer_id": "f887f05c507eacb7",
+      "mark": "met",
+      "why": "Lists as missing one of a parent's full UK birth certificate, certificate of registration or naturalisation, British passport valid at the birth, or proof of immigration status."
+    },
+    {
+      "id": "E14",
+      "fact": "K4",
+      "answer_id": "f887f05c507eacb7",
+      "mark": "met",
+      "why": "Says the parents' marriage certificate is needed only if the parent's document that is sent relates to the applicant's father."
+    }
+  ]
+}

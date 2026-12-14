@@ -1,0 +1,40 @@
+# The default test suite and the lint checks, on every pull request to main and on every merge
+# into main. The suite needs no model server and no running service: pyproject.toml leaves out
+# the tests marked live, docker and e2e (TESTING.md).
+name: tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # setup-uv has no floating major tag: v10 does not resolve (checked 2026-12-14).
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.7.21"
+          python-version: "3.12"
+      - name: Install the locked dependencies
+        run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run --no-sync ruff check --no-cache .
+          uv run --no-sync ruff format --check --no-cache .
+      - name: Default test suite
+        run: uv run --no-sync pytest -p no:cacheprovider

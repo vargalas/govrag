@@ -1,0 +1,26 @@
+# Secrets and generated settings: the dotenvx-encrypted .env, its private keys (.env.keys) and
+# the sign-in password that the setup writes (.env.reviewer-password). Only the example is tracked.
+.env
+.env.*
+!.env.example
+
+# Model files: the setup downloads and checks them; they never enter Git.
+*.gguf
+
+# Python, uv, the tests and the linter
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
